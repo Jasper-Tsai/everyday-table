@@ -8,7 +8,7 @@
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'"
+      content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#fbf9f4" />
@@ -20,6 +20,7 @@
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="editor.css" />
     <title>日日有味｜家常食譜</title>
     <script type="module" src="app.js"></script>
   </head>

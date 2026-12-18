@@ -277,9 +277,40 @@ footer {
   color: var(--muted);
   letter-spacing: 0.1em;
 }
-.collection small {
+.storage-note {
   font-size: 0.875rem;
   color: var(--muted);
+  margin: -8px 0 18px;
+}
+.storage-warning {
+  background: var(--sun);
+  border-radius: 12px;
+  color: var(--brick);
+  padding: 12px 16px;
+  margin: 8px 0;
+}
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+#mine {
+  padding: 5px 16px;
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  color: var(--brick);
+  font-weight: 600;
+}
+#mine[aria-pressed="true"] {
+  background: var(--sun);
+  border-color: var(--brick);
+}
+#mine[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+.collection .primary {
+  padding: 8px 20px;
+  min-height: 46px;
 }
 #grid {
   display: grid;
@@ -339,6 +370,60 @@ figcaption {
   object-fit: cover;
   object-position: center;
   transition: transform 0.6s ease;
+}
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: #ecd8bb;
+  color: #904325;
+}
+.placeholder.link {
+  background: #dce3d1;
+  color: #40563a;
+}
+.placeholder svg {
+  stroke-width: 1.15;
+}
+.personal .dish {
+  align-items: start;
+}
+.personal .lead {
+  align-self: center;
+}
+.personal .lead > p {
+  white-space: pre-line;
+}
+.personal .lead > .simple {
+  margin-top: 10px;
+  text-align: left;
+}
+.story,
+.personal {
+  overflow-wrap: anywhere;
+}
+.story,
+.personal .lead,
+.personal aside,
+.personal #steps {
+  min-width: 0;
+}
+.story > *,
+.personal .lead > *,
+.meta span {
+  max-width: 100%;
+}
+.note-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.personal .columns > :only-child {
+  grid-column: 1 / -1;
+}
+.personal #steps li.stepTitle {
+  display: flex;
+  align-items: flex-start;
 }
 .single .cover {
   position: absolute;
@@ -854,8 +939,16 @@ footer span:last-child {
   .collection h2 {
     font-size: 0.94rem;
   }
-  .collection small {
+  .storage-note {
     font-size: 0.8125rem;
+  }
+  .filters {
+    gap: 10px;
+  }
+  #mine,
+  .collection .primary {
+    font-size: 0.9rem;
+    padding-inline: 13px;
   }
   #grid {
     grid-template-columns: 1fr;
@@ -1004,6 +1097,23 @@ footer span:last-child {
     padding: 12px 16px;
   }
 }
+@media (max-width: 450px) {
+  .filters {
+    display: contents;
+  }
+  .collection {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+  #mine {
+    justify-self: start;
+  }
+  #caption {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
 @media (max-width: 380px) {
   .bar nav {
     gap: 12px;
@@ -1058,6 +1168,8 @@ footer span:last-child {
 }
 @media print {
   #header,
+  .collection button,
+  .personal .actions,
   .jump,
   .subbar,
   .stamp,

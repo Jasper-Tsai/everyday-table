@@ -1,3 +1,6 @@
+import { deleteEntry, listEntries, saveEntry } from "./library.js";
+import { openEditor } from "./editor.js";
+
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];
 const main = $("#main");
@@ -10,6 +13,9 @@ const esc = (x) =>
       ],
   );
 const symbol = {
+  add: '<path d="M12 5v14M5 12h14"/>',
+  link: '<path d="M10 14l4-4m-6 1-2 2a4 4 0 0 0 6 6l2-2m2-4 2-2a4 4 0 0 0-6-6l-2 2"/>',
+  out: '<path d="M14 4h6v6M20 4 9 15M10 5H4v15h15v-6"/>',
   time: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   search: '<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
   bookmark: '<path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-4-7 4Z"/>',
@@ -52,6 +58,8 @@ function put(key, values) {
 }
 const saved = new Set(get("saved"));
 let recipes = [],
+  libraryUnavailable = false,
+  mineOnly = false,
   q = "",
   mode = "all",
   inDish = false,
@@ -131,6 +139,66 @@ function normalize(text) {
     .replace(/[\s\p{P}]+/gu, "");
 }
 
+// Keep the editable record separate from display-only menu fields.
+function personalRecipe(entry) {
+  const { id, title, kind, url, notes, time, portion, ingredients, steps } =
+    entry;
+  if (!/^local-[a-z0-9-]+$/.test(id)) throw Error("無效的食譜編號");
+  const tags = [
+    "我新增的",
+    kind === "link" ? "網址" : kind === "manual" ? "手動輸入" : "ChatGPT 整理",
+  ];
+  return {
+    id,
+    title,
+    entry,
+    tags,
+    time,
+    portion,
+    intro: notes,
+    tools: [],
+    groups: ingredients.length
+      ? [{ name: "食材", items: ingredients.map((line) => [line]) }]
+      : [],
+    steps: steps.map((instruction) => ({ instruction })),
+    search: [
+      title,
+      ...tags,
+      notes,
+      url,
+      time,
+      portion,
+      ...ingredients,
+      ...steps,
+    ].map(normalize),
+  };
+}
+
+// Only visible photos need object URLs. Release them when their view is replaced.
+const photos = new Map();
+function releasePhotos() {
+  for (const url of photos.values()) URL.revokeObjectURL(url);
+  photos.clear();
+}
+function placeholder(r) {
+  const link = r.entry.kind === "link";
+  return `<div class="cover placeholder${link ? " link" : ""}" aria-hidden="true">
+    ${icon(link ? "link" : "chef", 62)}
+  </div>`;
+}
+main.addEventListener(
+  "error",
+  (event) => {
+    const id = event.target.dataset?.photo;
+    const recipe = id && recipes.find((r) => r.id === id);
+    if (!recipe?.entry || !photos.has(id)) return;
+    URL.revokeObjectURL(photos.get(id));
+    photos.delete(id);
+    event.target.outerHTML = placeholder(recipe);
+  },
+  true,
+);
+
 function action(r, expanded = false) {
   const marked = saved.has(r.id);
   return `<button class="mark${expanded ? " wide" : ""}" data-save="${r.id}"
@@ -140,13 +208,21 @@ function action(r, expanded = false) {
 }
 
 function meta(r) {
+  if (!r.time && !r.portion) return "";
   return `<div class="meta">
-   <span>${icon("time")}${esc(r.time)}</span>
-   <span>${icon("plate")}${esc(r.portion)}</span>
+   ${r.time ? `<span>${icon("time")}${esc(r.time)}</span>` : ""}
+   ${r.portion ? `<span>${icon("plate")}${esc(r.portion)}</span>` : ""}
  </div>`;
 }
 
 function photo(r) {
+  if (r.entry) {
+    if (!(r.entry.photo instanceof Blob))
+      return `<figure>${placeholder(r)}</figure>`;
+    const url = URL.createObjectURL(r.entry.photo);
+    photos.set(r.id, url);
+    return `<figure><img class="cover" data-photo="${r.id}" src="${esc(url)}" alt="${esc(r.title)}" width="1260" height="840" loading="lazy" decoding="async"></figure>`;
+  }
   return `<figure>
    <img alt="${esc(r.imageAlt ?? r.title)}" class="cover" src="${r.cover}" width="1260" height="840">
    ${r.imageLabel ? `<figcaption>${esc(r.imageLabel)}</figcaption>` : ""}
@@ -163,10 +239,11 @@ function card(r) {
    <section class="story">
      <div class="tagline">${esc(r.tags.join("　／　"))}</div>
      <h2><a href="${href}">${esc(r.title)}</a></h2>
-     <p>${esc(r.intro)}</p>
+     ${r.intro ? `<p${r.entry ? ' class="note-preview"' : ""}>${esc(r.intro)}</p>` : ""}
      ${meta(r)}
      <div class="actions">
-       <a class="primary" href="${href}">${icon("page")}查看食譜</a>
+       <a class="primary" href="${href}">${icon("page")}${r.entry?.kind === "link" ? "查看詳情" : "查看食譜"}</a>
+       ${r.entry?.kind === "link" ? personalLink(r) : ""}
        ${r.video ? `<a class="simple" href="${href}/video">${icon("play")}看影片 ${esc(r.source.duration)}</a>` : ""}
      </div>
    </section>
@@ -174,6 +251,15 @@ function card(r) {
 }
 
 function emptyState(searching) {
+  if (mineOnly && !searching) {
+    const inBook = mode === "saved";
+    return `<section class="empty">
+     ${icon("page", 35)}
+     <h2>${inBook ? "收藏裡還沒有自己新增的食譜" : "還沒新增食譜"}</h2>
+     <p>${inBook ? "新增的食譜會自動加入收藏。取消收藏後，仍能在食譜庫找到它。" : "點「新增食譜」，存下網址或寫下自己的做法。"}</p>
+     ${inBook ? '<a class="primary" href="#/">回到食譜庫</a>' : ""}
+    </section>`;
+  }
   return `<section class="empty">
    ${icon(searching ? "search" : "bookmark", 35)}
    <h2>${searching ? "沒找到這道菜" : "還沒有收藏"}</h2>
@@ -183,17 +269,22 @@ function emptyState(searching) {
 }
 
 function results() {
+  releasePhotos();
   const words = q.trim().split(/\s+/).map(normalize).filter(Boolean);
   const visible = recipes.filter(
     (r) =>
       (mode !== "saved" || saved.has(r.id)) &&
+      (!mineOnly || r.entry) &&
       words.every((word) => r.search.some((field) => field.includes(word))),
   );
   const caption = q.trim()
     ? "搜尋結果"
-    : mode === "saved"
-      ? "我的收藏"
-      : "全部食譜";
+    : mineOnly
+      ? "個人食譜"
+      : mode === "saved"
+        ? "我的收藏"
+        : "全部食譜";
+  $("#mine").setAttribute("aria-pressed", String(mineOnly));
   $("#caption").textContent = `${caption} · ${visible.length} 道`;
   $("#grid").classList.toggle("single", visible.length === 1);
   $("#grid").innerHTML = visible.length
@@ -210,7 +301,9 @@ function list() {
   const available = savedOnly
     ? recipes.filter((r) => saved.has(r.id))
     : recipes;
-  const tags = [...new Set(available.flatMap((r) => r.tags))].slice(0, 4);
+  const tags = [
+    ...new Set(available.filter((r) => !r.entry).flatMap((r) => r.tags)),
+  ].slice(0, 4);
   document.title = (savedOnly ? "我的收藏" : "日日有味") + "｜家常食譜";
   main.innerHTML = `<section class="finder">
    <h1>${savedOnly ? "我的收藏" : "今天想煮什麼？"}</h1>
@@ -226,10 +319,15 @@ function list() {
      </div>
    </div>
  </section>
+ ${libraryUnavailable ? '<p class="storage-warning" role="alert">無法讀取個人食譜。請確認瀏覽器允許儲存網站資料，再重新載入。仍可閱讀內建食譜。</p>' : ""}
  <div class="collection">
-   <h2 id="caption" aria-live="polite"></h2>
-   ${savedOnly ? "<small>收藏只存在這個瀏覽器</small>" : ""}
+   <div class="filters">
+     <h2 id="caption" aria-live="polite"></h2>
+     <button id="mine" aria-pressed="false">我新增的</button>
+   </div>
+   <button class="primary" data-add aria-haspopup="dialog">${icon("add")}新增食譜</button>
  </div>
+ ${savedOnly ? "<p class='storage-note'>收藏只存在這個瀏覽器</p>" : ""}
  <section aria-labelledby="caption" id="grid"></section>`;
   $("#query").addEventListener("input", (e) => {
     q = e.target.value;
@@ -289,6 +387,8 @@ function film(r) {
 }
 
 function step(r, s, index) {
+  if (r.entry)
+    return `<li class="stepTitle"><span class="num">${index + 1}</span><p>${esc(s.instruction)}</p></li>`;
   const image = media(r.id, s.image);
   const seek = r.video && /^\d{1,4}:[0-5]\d$/.test(s.at);
   return `<li>
@@ -307,16 +407,35 @@ function step(r, s, index) {
  </li>`;
 }
 
-function sourceLink(source) {
-  if (!source.url) return "";
+function safeURL(value, allowHttp = false) {
+  if (!value) return null;
   try {
-    const url = new URL(source.url);
-    if (url.protocol === "https:" && !url.username && !url.password)
-      return `<a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${esc(source.platform || "原作")}</a>`;
+    const url = new URL(value);
+    if (
+      (url.protocol === "https:" || (allowHttp && url.protocol === "http:")) &&
+      !url.username &&
+      !url.password
+    )
+      return url;
   } catch {
-    /* A missing or invalid optional link does not hide the credit. */
+    /* Invalid links should never become clickable. */
   }
-  return "";
+  return null;
+}
+
+function personalLink(r, showHost = false) {
+  const url = safeURL(r.entry.url, true);
+  if (!url) return "";
+  return `<a class="simple" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">
+    ${icon("out", 18)}<span>開啟原文${showHost ? " · " + esc(url.host) : ""}</span>
+  </a>`;
+}
+
+function sourceLink(source) {
+  const url = safeURL(source.url);
+  return url
+    ? `<a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${esc(source.platform || "原作")}</a>`
+    : "";
 }
 
 function credits(r) {
@@ -342,39 +461,61 @@ function jump(key) {
 
 function detail(r, video) {
   document.title = r.title + "｜日日有味";
-  const method = [esc(r.active), r.steps.length + " 個步驟"].filter(Boolean);
+  const hasIngredients = r.groups.length > 0;
+  const hasSteps = r.steps.length > 0;
+  const method = [esc(r.active), hasSteps && r.steps.length + " 個步驟"].filter(
+    Boolean,
+  );
   const savedOnly = mode === "saved";
   main.innerHTML = `<div class="subbar">
    <a href="${savedOnly ? "#/saved" : "#/"}">${icon("page", 18)}${savedOnly ? "回到我的收藏" : "回到食譜庫"}</a>
    ${action(r, true)}
  </div>
- <article class="detail">
+ <article class="detail${r.entry ? " personal" : ""}">
    <div class="dish">
      ${photo(r)}
      <div class="lead">
        <div class="tagline">${esc(r.tags.join("　／　"))}</div>
        <h1>${esc(r.title)}</h1>
-       <p>${esc(r.intro)}</p>
+       ${r.intro ? `<p>${esc(r.intro)}</p>` : ""}
        ${meta(r)}
-       <p class="method">${method.join("　·　")}</p>
+       ${method.length ? `<p class="method">${method.join("　·　")}</p>` : ""}
+       ${
+         r.entry
+           ? `${personalLink(r, true)}
+         <div class="actions">
+           <button data-edit="${r.id}" class="primary" aria-haspopup="dialog">編輯食譜</button>
+           <button data-delete="${r.id}" class="simple">刪除食譜</button>
+         </div>`
+           : ""
+       }
      </div>
    </div>
-   <nav class="jump" aria-label="食譜段落">
-     <button data-jump="ingredients">${icon("list", 18)}備料</button>
-     <button data-jump="steps">${icon("chef", 19)}做法</button>
+   ${
+     hasIngredients || hasSteps
+       ? `<nav class="jump" aria-label="食譜段落">
+     ${hasIngredients ? `<button data-jump="ingredients">${icon("list", 18)}備料</button>` : ""}
+     ${hasSteps ? `<button data-jump="steps">${icon("chef", 19)}做法</button>` : ""}
      ${r.video ? `<button data-jump="film">${icon("play")}影片</button>` : ""}
-     <button data-jump="source">來源</button>
+     ${r.entry ? "" : '<button data-jump="source">來源</button>'}
    </nav>
    <div class="columns">
-     <aside>${ingredients(r)}${film(r)}</aside>
-     <section class="section" id="steps" tabindex="-1">
+     ${hasIngredients ? `<aside>${ingredients(r)}${film(r)}</aside>` : ""}
+     ${
+       hasSteps
+         ? `<section class="section" id="steps" tabindex="-1">
        <h2>料理步驟</h2>
        <ol>${r.steps.map((s, i) => step(r, s, i)).join("")}</ol>
        ${r.tip ? `<div class="tip"><h3>下廚提醒</h3><p>${esc(r.tip)}</p></div>` : ""}
-     </section>
-   </div>
-   ${credits(r)}
+     </section>`
+         : ""
+     }
+   </div>`
+       : ""
+   }
+   ${r.entry ? "" : credits(r)}
  </article>`;
+  if (!hasIngredients) return;
   checkUpdate(r, false);
   $("#ingredients").addEventListener("change", () => checkUpdate(r));
   $("#zero").onclick = () => {
@@ -389,11 +530,15 @@ function detail(r, video) {
 }
 
 function render() {
+  releasePhotos();
   const [page, id, section] = location.hash.slice(2).split("/");
   const selected = page === "r" ? recipes.find((r) => r.id === id) : null;
   if (!selected) {
     const nextMode = page === "saved" ? "saved" : "all";
-    if (mode !== nextMode) q = "";
+    if (mode !== nextMode) {
+      q = "";
+      mineOnly = false;
+    }
     mode = nextMode;
   }
   inDish = Boolean(selected);
@@ -402,6 +547,79 @@ function render() {
   window.scrollTo(0, 0);
   if (selected) detail(selected, section === "video");
   else list();
+}
+
+function clearChecks(id) {
+  try {
+    localStorage.removeItem(storeKey + "ingredients:" + id);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function edit(entry = null) {
+  openEditor({
+    entry,
+    async onSave(draft) {
+      const record = await saveEntry(draft);
+      const recipe = personalRecipe(record);
+      let message;
+      if (entry) {
+        recipes = recipes.map((r) => (r.id === record.id ? recipe : r));
+        const changed =
+          JSON.stringify(entry.ingredients) !==
+          JSON.stringify(record.ingredients);
+        message = !changed
+          ? "已更新食譜"
+          : clearChecks(record.id)
+            ? "已更新食譜並重設備料勾選"
+            : "已更新食譜，但無法清除勾選進度";
+      } else {
+        recipes.unshift(recipe);
+        q = "";
+        saved.add(record.id);
+        message = put("saved", [...saved])
+          ? "已新增食譜並加入收藏"
+          : "已新增食譜，收藏僅保留到重新載入";
+      }
+      if (libraryUnavailable) await loadLibrary();
+      const hash = "#/r/" + record.id;
+      if (location.hash === hash) render();
+      else location.hash = hash;
+      toast(message);
+    },
+  });
+}
+
+async function removeRecipe(entry, button) {
+  if (
+    !window.confirm(
+      `確定刪除「${entry.title}」？食譜、照片和勾選進度都會移除，刪除後無法復原。`,
+    )
+  )
+    return;
+  button.disabled = true;
+  try {
+    await deleteEntry(entry.id);
+  } catch (error) {
+    button.disabled = false;
+    toast(error.message || "無法刪除食譜，請再試一次");
+    return;
+  }
+  recipes = recipes.filter((r) => r.id !== entry.id);
+  const checksCleared = clearChecks(entry.id);
+  const savedCleared = !saved.delete(entry.id) || put("saved", [...saved]);
+  if (location.hash.split("/")[2] === entry.id) {
+    location.replace(mode === "saved" ? "#/saved" : "#/");
+  } else {
+    render();
+  }
+  toast(
+    checksCleared && savedCleared
+      ? "已刪除食譜"
+      : "已刪除食譜，但部分收藏或勾選紀錄無法清除",
+  );
 }
 
 function toggleSaved(btn, id) {
@@ -432,6 +650,17 @@ main.addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
   const d = btn.dataset;
+  if ("add" in d) edit();
+  if (d.edit || d.delete) {
+    const entry = recipes.find((r) => r.id === (d.edit || d.delete))?.entry;
+    if (!entry) return;
+    if (d.edit) edit(entry);
+    else removeRecipe(entry, btn);
+  }
+  if (btn.id === "mine") {
+    mineOnly = !mineOnly;
+    results();
+  }
   if ("q" in d || "reset" in d) {
     q = d.q && d.q !== q ? d.q : "";
     $("#query").value = q;
@@ -454,11 +683,25 @@ $(".skip").addEventListener("click", (event) => {
   jump("main");
 });
 
+async function loadLibrary() {
+  try {
+    const entries = await listEntries();
+    recipes = [
+      ...entries.map(personalRecipe),
+      ...recipes.filter((r) => !r.entry),
+    ];
+    libraryUnavailable = false;
+  } catch {
+    libraryUnavailable = true;
+  }
+}
+
 async function start() {
   try {
     const response = await fetch("menu.json", { cache: "no-store" });
     if (!response.ok) throw Error("Menu unavailable");
     recipes = prepareMenu(await response.json());
+    await loadLibrary();
     render();
     window.addEventListener("hashchange", () => {
       render();
