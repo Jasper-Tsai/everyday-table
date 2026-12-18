@@ -1,0 +1,15 @@
+# Local settings and generated files
+.DS_Store
+.env
+.env.*
+node_modules/
+.playwright-cli/
+output/
+coverage/
+*.log
+
+# Keep working drafts and unpublished assets out of the public tree
+private/
+drafts/
+*.pem
+*.key

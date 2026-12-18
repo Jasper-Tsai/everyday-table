@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#fbf9f4" />
+    <meta name="author" content="GPT-6.3 Astra" />
+    <meta
+      name="description"
+      content="搜尋菜名、食材或料理方式，把今天想煮的那一道，慢慢做出來。"
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="app.css" />
+    <title>日日有味｜家常食譜</title>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到主要內容</a>
+    <header id="header">
+      <div class="bar wrap">
+        <a href="#/" class="identity" title="食譜首頁">
+          <img src="icon.svg" width="44" height="44" alt="" />
+          <span>
+            日日有味
+            <small>Everyday Table</small>
+          </span>
+        </a>
+        <nav aria-label="主要選單">
+          <a class="navLink" id="home" href="#/">食譜庫</a>
+          <a class="navLink" id="book" href="#/saved">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-4-7 4Z"
+                stroke-linejoin="round"
+              />
+            </svg>
+            我的收藏
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <p class="loading" role="status">正在打開食譜…</p>
+      <noscript>請啟用 JavaScript 以搜尋及閱讀食譜。</noscript>
+    </main>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <footer class="wrap">
+      <span>日日有味</span>
+      <small>本站由 GPT-6.3 Astra 完成</small>
+      <span>Everyday Table</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,724 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <filter id="soft2" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <filter id="soft4" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="soft9" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="soft15" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="softShadow" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5"/>
+      <feColorMatrix values="0 0 0 0 0.21 0 0 0 0 0.12 0 0 0 0 0.08 0 0 0 .38 0"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".59" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+
+
+    <pattern id="weave" patternUnits="userSpaceOnUse" width="5" height="5">
+      <path fill="none" stroke="#543328" opacity=".12" stroke-width=".6" d="M0 0H5M0 0V5"/>
+      <path fill="none" stroke="#ffffe9" opacity=".33" stroke-width=".7" d="M0 3H5M3 0V5"/>
+    </pattern>
+    <linearGradient id="table" x1="0" x2="0.65" y1="0" y2="1">
+      <stop offset="0.000" stop-color="#d6dfc6"/>
+      <stop offset="0.500" stop-color="#b9cbae"/>
+      <stop offset="1.000" stop-color="#8da89c"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="0" x2="0.65" y1="0" y2="1">
+      <stop offset="0.000" stop-color="#f5f4db"/>
+      <stop offset="0.500" stop-color="#dddcc0"/>
+      <stop offset="1.000" stop-color="#b5bea3"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" x2="0.65" y1="0" y2="1">
+      <stop offset="0.000" stop-color="#fffff7"/>
+      <stop offset="0.333" stop-color="#fcf7e7"/>
+      <stop offset="0.667" stop-color="#eadcc4"/>
+      <stop offset="1.000" stop-color="#d4bfa4"/>
+    </linearGradient>
+    <radialGradient id="bowl" cx=".54" cy=".57" r=".59">
+      <stop offset="0.000" stop-color="#fbf1d8"/>
+      <stop offset="0.250" stop-color="#fff8e8"/>
+      <stop offset="0.500" stop-color="#fffcec"/>
+      <stop offset="0.750" stop-color="#dfcbb3"/>
+      <stop offset="1.000" stop-color="#b7a38c"/>
+    </radialGradient>
+    <linearGradient id="stick" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0.000" stop-color="#6d281b"/>
+      <stop offset="0.333" stop-color="#c2713e"/>
+      <stop offset="0.667" stop-color="#9a4627"/>
+      <stop offset="1.000" stop-color="#572619"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" x2="0.65" y1="0" y2="1">
+      <stop offset="0.000" stop-color="#96bc47"/>
+      <stop offset="0.500" stop-color="#458136"/>
+      <stop offset="1.000" stop-color="#145136"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="0" x2="0.65" y1="0" y2="1">
+      <stop offset="0.000" stop-color="#eff1ae"/>
+      <stop offset="0.500" stop-color="#88bd58"/>
+      <stop offset="1.000" stop-color="#49852c"/>
+    </linearGradient>
+    <g id="scallion">
+      <g transform="translate(0 0) rotate(33) scale(1 1)">
+        <path d="M-14 2Q-7 -12 14 -6L12 2Q3 12 -14 8Z" fill="#468020"/>
+        <path d="M-14 2Q-7 -12 14 -6Q10 6 -14 2Z" fill="url(#stem)"/>
+        <path d="M-10 1Q-6 -8 10 -5Q4 2 -10 1" fill="#468020"/>
+      </g>
+    </g>
+    <g id="chive">
+      <g transform="translate(0 0) rotate(-50) scale(1 1)">
+        <path d="M-14 -7L13 -5L15 6L-16 5Z" fill="url(#green)"/>
+        <path d="M-12 -5L12 -3" fill="none" stroke="#c4da56" stroke-width="2" opacity="0.6"/>
+      </g>
+    </g>
+    <linearGradient id="stalk" x1="0" x2="0.65" y1="0" y2="1">
+      <stop offset="0.000" stop-color="#1a4934"/>
+      <stop offset="0.250" stop-color="#49804a"/>
+      <stop offset="0.500" stop-color="#98bf68"/>
+      <stop offset="0.750" stop-color="#f5f4c4"/>
+      <stop offset="1.000" stop-color="#fff6dc"/>
+    </linearGradient>
+    <linearGradient id="wheat" x1="0" x2="0.65" y1="0" y2="1">
+      <stop offset="0.000" stop-color="#ffe497"/>
+      <stop offset="0.333" stop-color="#f3b64f"/>
+      <stop offset="0.667" stop-color="#fcd075"/>
+      <stop offset="1.000" stop-color="#cd7224"/>
+    </linearGradient>
+    <linearGradient id="char" x1="0" x2="0.65" y1="0" y2="1">
+      <stop offset="0.000" stop-color="#703611"/>
+      <stop offset="0.250" stop-color="#a87017"/>
+      <stop offset="0.500" stop-color="#6b6f1f"/>
+      <stop offset="0.750" stop-color="#3a491e"/>
+      <stop offset="1.000" stop-color="#4d220d"/>
+    </linearGradient>
+    <g id="strand">
+      <path d="M-116 117C-191 66 -199 -46 -137 -110C-87 -164 -66 -110 -2 -134C100 -171 137 -135 161 -45C186 44 119 118 34 152C-2 167 -48 169 -91 143Q-110 135 -142 66" fill="none" stroke="#814218" stroke-width="15"/>
+      <path d="M-116 117C-191 66 -199 -46 -137 -110C-87 -164 -66 -110 -2 -134C100 -171 137 -135 161 -45C186 44 119 118 34 152C-2 167 -48 169 -91 143Q-110 135 -142 66" fill="none" stroke="url(#wheat)" stroke-width="12"/>
+      <g transform="translate(-1 -2) rotate(0) scale(1 1)">
+        <path d="M-116 117C-191 66 -199 -46 -137 -110C-87 -164 -66 -110 -2 -134C100 -171 137 -135 161 -45C186 44 119 118 34 152C-2 167 -48 169 -91 143Q-110 135 -142 66" fill="none" stroke="#fff4be" stroke-width="2.5" opacity="0.6"/>
+      </g>
+    </g>
+    <g id="fold">
+      <path d="M-122 -62C-193 -11 -131 112 -45 116C44 120 60 -99 114 -99C160 -99 168 -42 137 1Q87 61 53 109" fill="none" stroke="#814218" stroke-width="15"/>
+      <path d="M-122 -62C-193 -11 -131 112 -45 116C44 120 60 -99 114 -99C160 -99 168 -42 137 1Q87 61 53 109" fill="none" stroke="url(#wheat)" stroke-width="12"/>
+      <g transform="translate(-1 -2) rotate(0) scale(1 1)">
+        <path d="M-122 -62C-193 -11 -131 112 -45 116C44 120 60 -99 114 -99C160 -99 168 -42 137 1Q87 61 53 109" fill="none" stroke="#fff4be" stroke-width="2.5" opacity="0.6"/>
+      </g>
+    </g>
+    <g id="loop">
+      <path d="M-41 151C33 158 112 82 103 -7C98 -64 27 -122 -45 -118C-118 -114 -159 -51 -138 2C-123 45 -46 21 -24 -26Q-5 -78 77 -77" fill="none" stroke="#814218" stroke-width="15"/>
+      <path d="M-41 151C33 158 112 82 103 -7C98 -64 27 -122 -45 -118C-118 -114 -159 -51 -138 2C-123 45 -46 21 -24 -26Q-5 -78 77 -77" fill="none" stroke="url(#wheat)" stroke-width="12"/>
+      <g transform="translate(-1 -2) rotate(0) scale(1 1)">
+        <path d="M-41 151C33 158 112 82 103 -7C98 -64 27 -122 -45 -118C-118 -114 -159 -51 -138 2C-123 45 -46 21 -24 -26Q-5 -78 77 -77" fill="none" stroke="#fff4be" stroke-width="2.5" opacity="0.6"/>
+      </g>
+    </g>
+    <g id="fried">
+      <path d="M-60 -3Q-43 -13 -15 -8Q21 0 61 -10L58 2Q30 12 -12 6Q-40 2 -58 14Z" fill="url(#char)"/>
+      <path d="M-55 0Q-39 -9 -14 -5Q27 4 54 -6" fill="none" stroke="#e3bd47" stroke-width="2.8" opacity="0.8"/>
+      <path d="M-52 7Q-38 -2 -17 2M27 4L52 -1" fill="none" stroke="#3b3115" stroke-width="2"/>
+    </g>
+  </defs>
+  <path d="M0 0H900V600H0Z" fill="url(#table)"/>
+  <path d="M0 0H900V600H0Z" fill="url(#weave)" opacity="0.5"/>
+  <g transform="translate(678 300) rotate(156) scale(1 1)">
+    <g filter="url(#soft9)">
+      <path d="M-800 -800H10V800H-800Z" fill="#432822" opacity="0.2"/>
+    </g>
+    <path d="M-800 -800H0V800H-800Z" fill="url(#cloth)"/>
+    <path d="M-780 -780V800M-800 -780H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-792 -780V800M-800 -792H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-735 -780V800M-800 -735H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-747 -780V800M-800 -747H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-690 -780V800M-800 -690H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-702 -780V800M-800 -702H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-645 -780V800M-800 -645H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-657 -780V800M-800 -657H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-600 -780V800M-800 -600H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-612 -780V800M-800 -612H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-555 -780V800M-800 -555H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-567 -780V800M-800 -567H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-510 -780V800M-800 -510H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-522 -780V800M-800 -522H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-465 -780V800M-800 -465H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-477 -780V800M-800 -477H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-420 -780V800M-800 -420H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-432 -780V800M-800 -432H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-375 -780V800M-800 -375H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-387 -780V800M-800 -387H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-330 -780V800M-800 -330H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-342 -780V800M-800 -342H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-285 -780V800M-800 -285H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-297 -780V800M-800 -297H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-240 -780V800M-800 -240H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-252 -780V800M-800 -252H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-195 -780V800M-800 -195H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-207 -780V800M-800 -207H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-150 -780V800M-800 -150H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-162 -780V800M-800 -162H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-105 -780V800M-800 -105H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-117 -780V800M-800 -117H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-60 -780V800M-800 -60H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-72 -780V800M-800 -72H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-15 -780V800M-800 -15H0" fill="none" stroke="#2b6059" stroke-width="14" opacity="0.2"/>
+    <path d="M-27 -780V800M-800 -27H0" fill="none" stroke="#2b6059" stroke-width="1.6" opacity="0.5"/>
+    <path d="M-790 -790H0V800H-790Z" fill="url(#weave)"/>
+    <path d="M-4 -800V800" fill="none" stroke="#fffaf2" stroke-width="3" opacity="0.5"/>
+    <path d="M-13 -800V800" fill="none" stroke="#5e331a" stroke-width="1.5" opacity="0.3"/>
+  </g>
+  <g filter="url(#softShadow)">
+    <g transform="translate(8 4) rotate(0) scale(1 1)">
+      <g transform="translate(66 107) rotate(-25) scale(1.2 1.2)">
+        <path d="M-14 142Q-7 127 -10 63Q-12 38 -24 -122L-6 -124L2 -23L4 -162L21 -165L13 72Q10 127 14 146Q-2 151 -14 142" fill="url(#stalk)"/>
+        <path d="M-18 -119L-8 19M8 -156L7 -28" fill="none" stroke="#e6fc98" stroke-width="2" opacity="0.4"/>
+        <path d="M-9 121Q6 126 11 121" fill="none" stroke="#bfcc8e" stroke-width="1" opacity="0.6"/>
+      </g>
+      <g transform="translate(109 73) rotate(-20) scale(1.1 1.1)">
+        <path d="M-14 142Q-7 127 -10 63Q-12 38 -24 -122L-6 -124L2 -23L4 -162L21 -165L13 72Q10 127 14 146Q-2 151 -14 142" fill="url(#stalk)"/>
+        <path d="M-18 -119L-8 19M8 -156L7 -28" fill="none" stroke="#e6fc98" stroke-width="2" opacity="0.4"/>
+        <path d="M-9 121Q6 126 11 121" fill="none" stroke="#bfcc8e" stroke-width="1" opacity="0.6"/>
+      </g>
+      <g transform="translate(10 111) rotate(-13) scale(1.23 1.23)">
+        <path d="M-14 142Q-7 127 -10 63Q-12 38 -24 -122L-6 -124L2 -23L4 -162L21 -165L13 72Q10 127 14 146Q-2 151 -14 142" fill="url(#stalk)"/>
+        <path d="M-18 -119L-8 19M8 -156L7 -28" fill="none" stroke="#e6fc98" stroke-width="2" opacity="0.4"/>
+        <path d="M-9 121Q6 126 11 121" fill="none" stroke="#bfcc8e" stroke-width="1" opacity="0.6"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(66 107) rotate(-25) scale(1.2 1.2)">
+    <path d="M-14 142Q-7 127 -10 63Q-12 38 -24 -122L-6 -124L2 -23L4 -162L21 -165L13 72Q10 127 14 146Q-2 151 -14 142" fill="url(#stalk)"/>
+    <path d="M-18 -119L-8 19M8 -156L7 -28" fill="none" stroke="#e6fc98" stroke-width="2" opacity="0.4"/>
+    <path d="M-9 121Q6 126 11 121" fill="none" stroke="#bfcc8e" stroke-width="1" opacity="0.6"/>
+  </g>
+  <g transform="translate(109 73) rotate(-20) scale(1.1 1.1)">
+    <path d="M-14 142Q-7 127 -10 63Q-12 38 -24 -122L-6 -124L2 -23L4 -162L21 -165L13 72Q10 127 14 146Q-2 151 -14 142" fill="url(#stalk)"/>
+    <path d="M-18 -119L-8 19M8 -156L7 -28" fill="none" stroke="#e6fc98" stroke-width="2" opacity="0.4"/>
+    <path d="M-9 121Q6 126 11 121" fill="none" stroke="#bfcc8e" stroke-width="1" opacity="0.6"/>
+  </g>
+  <g transform="translate(10 111) rotate(-13) scale(1.23 1.23)">
+    <path d="M-14 142Q-7 127 -10 63Q-12 38 -24 -122L-6 -124L2 -23L4 -162L21 -165L13 72Q10 127 14 146Q-2 151 -14 142" fill="url(#stalk)"/>
+    <path d="M-18 -119L-8 19M8 -156L7 -28" fill="none" stroke="#e6fc98" stroke-width="2" opacity="0.4"/>
+    <path d="M-9 121Q6 126 11 121" fill="none" stroke="#bfcc8e" stroke-width="1" opacity="0.6"/>
+  </g>
+  <g transform="translate(772 318) rotate(13) scale(1 1)">
+    <g filter="url(#softShadow)">
+      <g transform="translate(6 7) rotate(0) scale(1 1)">
+        <g transform="translate(-14 0) rotate(0) scale(1 1)">
+          <path d="M-5 180L-9 -260Q0 -267 9 -260L5 180Q2 184 -5 180" fill="url(#stick)"/>
+          <path d="M-5 -254L-2 175" fill="none" stroke="#ffdf95" stroke-width="1.6" opacity="0.4"/>
+          <path d="M-9 -230H9V-168H-9Z" fill="#57211d"/>
+          <path d="M-8 -224H8M-8 -218H8M-8 -181H8M-8 -176H8" fill="none" stroke="#e7bc6d" stroke-width="2"/>
+        </g>
+        <g transform="translate(14 0) rotate(0) scale(1 1)">
+          <path d="M-5 180L-9 -260Q0 -267 9 -260L5 180Q2 184 -5 180" fill="url(#stick)"/>
+          <path d="M-5 -254L-2 175" fill="none" stroke="#ffdf95" stroke-width="1.6" opacity="0.4"/>
+          <path d="M-9 -230H9V-168H-9Z" fill="#57211d"/>
+          <path d="M-8 -224H8M-8 -218H8M-8 -181H8M-8 -176H8" fill="none" stroke="#e7bc6d" stroke-width="2"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(-14 0) rotate(0) scale(1 1)">
+      <path d="M-5 180L-9 -260Q0 -267 9 -260L5 180Q2 184 -5 180" fill="url(#stick)"/>
+      <path d="M-5 -254L-2 175" fill="none" stroke="#ffdf95" stroke-width="1.6" opacity="0.4"/>
+      <path d="M-9 -230H9V-168H-9Z" fill="#57211d"/>
+      <path d="M-8 -224H8M-8 -218H8M-8 -181H8M-8 -176H8" fill="none" stroke="#e7bc6d" stroke-width="2"/>
+    </g>
+    <g transform="translate(14 0) rotate(0) scale(1 1)">
+      <path d="M-5 180L-9 -260Q0 -267 9 -260L5 180Q2 184 -5 180" fill="url(#stick)"/>
+      <path d="M-5 -254L-2 175" fill="none" stroke="#ffdf95" stroke-width="1.6" opacity="0.4"/>
+      <path d="M-9 -230H9V-168H-9Z" fill="#57211d"/>
+      <path d="M-8 -224H8M-8 -218H8M-8 -181H8M-8 -176H8" fill="none" stroke="#e7bc6d" stroke-width="2"/>
+    </g>
+  </g>
+  <g transform="translate(443 303) rotate(7) scale(1 1)">
+    <g filter="url(#soft15)">
+      <ellipse cx="14" cy="24" rx="254" ry="254" fill="#472518" opacity="0.4"/>
+    </g>
+    <g filter="url(#soft4)">
+      <ellipse cx="4" cy="8" rx="256" ry="256" fill="#512b1d" opacity="0.3"/>
+    </g>
+    <ellipse cx="0" cy="0" rx="256" ry="256" fill="url(#rim)"/>
+    <circle r="253" stroke="#fffdec" stroke-width="3" fill="none" opacity="0.8"/>
+    <circle r="247" stroke="#1f5355" stroke-width="2.5" fill="none" opacity="1"/>
+    <circle r="241" stroke="#1f5355" stroke-width="1" fill="none" opacity="0.6"/>
+    <ellipse cx="0" cy="0" rx="214" ry="214" fill="url(#bowl)"/>
+    <circle r="215" stroke="#fffdef" stroke-width="2" fill="none" opacity="0.8"/>
+    <g transform="translate(0 0) rotate(0) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(5.6) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(11.2) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(16.9) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(22.5) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(28.1) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(33.8) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(39.4) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(45) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(50.6) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(56.2) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(61.9) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(67.5) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(73.1) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(78.8) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(84.4) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(90) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(95.6) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(101.2) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(106.9) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(112.5) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(118.1) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(123.8) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(129.4) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(135) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(140.6) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(146.2) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(151.9) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(157.5) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(163.1) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(168.8) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(174.4) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(180) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(185.6) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(191.2) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(196.9) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(202.5) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(208.1) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(213.8) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(219.4) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(225) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(230.6) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(236.2) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(241.9) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(247.5) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(253.1) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(258.8) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(264.4) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(270) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(275.6) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(281.2) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(286.9) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(292.5) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(298.1) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(303.8) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(309.4) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(315) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(320.6) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(326.2) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(331.9) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(337.5) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(343.1) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(348.8) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <g transform="translate(0 0) rotate(354.4) scale(1 1)">
+      <path d="M0 -234v10" fill="none" stroke="#1f5355" stroke-width="3" opacity="0.7"/>
+    </g>
+    <ellipse cx="0" cy="0" rx="213" ry="213" fill="#7a4019"/>
+    <circle r="211" stroke="#a67436" stroke-width="3" fill="none" opacity="1"/>
+    <g transform="translate(-3.3 4.3) rotate(24) scale(1.1 1.1)">
+      <use href="#strand"/>
+    </g>
+    <g transform="translate(3.5 -3.5) rotate(91) scale(1.07 1.07)">
+      <use href="#strand"/>
+    </g>
+    <g transform="translate(-2.9 -6.5) rotate(163) scale(1.04 1.04)">
+      <use href="#strand"/>
+    </g>
+    <g transform="translate(1.8 7) rotate(250) scale(1.0 1.0)">
+      <use href="#strand"/>
+    </g>
+    <g transform="translate(1.4 4.3) rotate(73) scale(0.97 0.97)">
+      <use href="#strand"/>
+    </g>
+    <g transform="translate(3.6 0.1) rotate(345) scale(0.94 0.94)">
+      <use href="#strand"/>
+    </g>
+    <g transform="translate(-1.3 6.1) rotate(223) scale(0.9 0.9)">
+      <use href="#strand"/>
+    </g>
+    <g transform="translate(0 5.6) rotate(34) scale(0.87 0.87)">
+      <use href="#strand"/>
+    </g>
+    <g transform="translate(3.7 -1.9) rotate(165) scale(0.84 0.84)">
+      <use href="#strand"/>
+    </g>
+    <g transform="translate(4.3 5.7) rotate(2) scale(0.81 0.81)">
+      <use href="#strand"/>
+    </g>
+    <g transform="translate(-0.8 5.4) rotate(48) scale(0.77 0.77)">
+      <use href="#strand"/>
+    </g>
+    <g transform="translate(-3.4 -4.5) rotate(123) scale(0.74 0.74)">
+      <use href="#strand"/>
+    </g>
+    <g transform="translate(-2.7 -4.5) rotate(200) scale(0.71 0.71)">
+      <use href="#strand"/>
+    </g>
+    <g transform="translate(-3.3 0.1) rotate(287) scale(0.67 0.67)">
+      <use href="#strand"/>
+    </g>
+    <g transform="translate(6 -3) rotate(68) scale(1.04 1.04)">
+      <use href="#fold"/>
+    </g>
+    <g transform="translate(10 -8) rotate(70.2) scale(0.99 0.99)">
+      <use href="#fold"/>
+    </g>
+    <g transform="translate(14 -13) rotate(72.4) scale(0.94 0.94)">
+      <use href="#fold"/>
+    </g>
+    <g transform="translate(18 -18) rotate(74.6) scale(0.9 0.9)">
+      <use href="#fold"/>
+    </g>
+    <g transform="translate(-5 5) rotate(149) scale(1.0 1.0)">
+      <use href="#loop"/>
+    </g>
+    <g transform="translate(-1 0) rotate(151.2) scale(0.95 0.95)">
+      <use href="#loop"/>
+    </g>
+    <g transform="translate(3 -5) rotate(153.4) scale(0.9 0.9)">
+      <use href="#loop"/>
+    </g>
+    <g transform="translate(7 -10) rotate(155.6) scale(0.86 0.86)">
+      <use href="#loop"/>
+    </g>
+    <g transform="translate(-15 -13) rotate(40) scale(0.99 0.99)">
+      <use href="#fold"/>
+    </g>
+    <g transform="translate(-11 -18) rotate(42.2) scale(0.94 0.94)">
+      <use href="#fold"/>
+    </g>
+    <g transform="translate(-7 -23) rotate(44.4) scale(0.89 0.89)">
+      <use href="#fold"/>
+    </g>
+    <g transform="translate(-3 -28) rotate(46.6) scale(0.85 0.85)">
+      <use href="#fold"/>
+    </g>
+    <g transform="translate(7 10) rotate(210) scale(0.91 0.91)">
+      <use href="#loop"/>
+    </g>
+    <g transform="translate(11 5) rotate(212.2) scale(0.86 0.86)">
+      <use href="#loop"/>
+    </g>
+    <g transform="translate(15 0) rotate(214.4) scale(0.81 0.81)">
+      <use href="#loop"/>
+    </g>
+    <g transform="translate(19 -5) rotate(216.6) scale(0.77 0.77)">
+      <use href="#loop"/>
+    </g>
+    <g transform="translate(-16 -14) rotate(-50) scale(0.84 0.84)">
+      <use href="#fold"/>
+    </g>
+    <g transform="translate(-12 -19) rotate(-47.8) scale(0.79 0.79)">
+      <use href="#fold"/>
+    </g>
+    <g transform="translate(-8 -24) rotate(-45.6) scale(0.74 0.74)">
+      <use href="#fold"/>
+    </g>
+    <g transform="translate(-4 -29) rotate(-43.4) scale(0.7 0.7)">
+      <use href="#fold"/>
+    </g>
+    <g transform="translate(5 -7) rotate(101) scale(0.76 0.76)">
+      <use href="#loop"/>
+    </g>
+    <g transform="translate(9 -12) rotate(103.2) scale(0.71 0.71)">
+      <use href="#loop"/>
+    </g>
+    <g transform="translate(13 -17) rotate(105.4) scale(0.66 0.66)">
+      <use href="#loop"/>
+    </g>
+    <g transform="translate(17 -22) rotate(107.6) scale(0.62 0.62)">
+      <use href="#loop"/>
+    </g>
+    <g transform="translate(-118 -96) rotate(144) scale(0.65 0.65)">
+      <use href="#fried"/>
+    </g>
+    <g transform="translate(-126 65) rotate(39) scale(0.76 0.76)">
+      <use href="#fried"/>
+    </g>
+    <g transform="translate(102 101) rotate(-41) scale(0.66 0.66)">
+      <use href="#fried"/>
+    </g>
+    <g transform="translate(89 -99) rotate(-4) scale(0.78 0.78)">
+      <use href="#fried"/>
+    </g>
+    <g transform="translate(23 56) rotate(138) scale(0.94 0.94)">
+      <use href="#fried"/>
+    </g>
+    <g transform="translate(-29 -35) rotate(-35) scale(1.06 1.06)">
+      <use href="#fried"/>
+    </g>
+    <g transform="translate(-32 4) rotate(77) scale(1.2 1.2)">
+      <use href="#fried"/>
+    </g>
+    <g transform="translate(11 -7) rotate(34) scale(1.07 1.07)">
+      <use href="#fried"/>
+    </g>
+    <g transform="translate(4 18) rotate(-26) scale(1.24 1.24)">
+      <use href="#fried"/>
+    </g>
+    <g transform="translate(28 -15) rotate(-69) scale(0.89 0.89)">
+      <use href="#fried"/>
+    </g>
+    <g transform="translate(-22 49) rotate(31) scale(0.82 0.82)">
+      <use href="#fried"/>
+    </g>
+    <g transform="translate(53 10) rotate(70) scale(0.79 0.79)">
+      <use href="#fried"/>
+    </g>
+    <g transform="translate(-62 5) rotate(19) scale(0.86 0.86)">
+      <use href="#fried"/>
+    </g>
+    <g transform="translate(-77.9 -6.6) rotate(358.3) scale(0.97 0.97)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(-13.7 -135.8) rotate(274.6) scale(1.19 1.19)">
+      <use href="#chive"/>
+    </g>
+    <g transform="translate(76.7 -9.5) rotate(58) scale(1.23 1.23)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(-122.8 30.6) rotate(176.4) scale(0.95 0.95)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(48.1 -86.1) rotate(317.8) scale(0.84 0.84)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(-11.8 -75.9) rotate(164.4) scale(0.97 0.97)">
+      <use href="#chive"/>
+    </g>
+    <g transform="translate(-25.2 49.8) rotate(59.8) scale(1.06 1.06)">
+      <use href="#chive"/>
+    </g>
+    <g transform="translate(54 -33.8) rotate(344.7) scale(0.82 0.82)">
+      <use href="#chive"/>
+    </g>
+    <g transform="translate(-130.1 -53.3) rotate(221.7) scale(0.94 0.94)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(18.6 68.3) rotate(336.3) scale(0.94 0.94)">
+      <use href="#chive"/>
+    </g>
+    <g transform="translate(31 -143.2) rotate(3) scale(0.84 0.84)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(125.5 98.7) rotate(17.6) scale(0.98 0.98)">
+      <use href="#chive"/>
+    </g>
+    <g transform="translate(40 -40) rotate(188.1) scale(0.69 0.69)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(8.3 32.6) rotate(152.3) scale(1.17 1.17)">
+      <use href="#chive"/>
+    </g>
+    <g transform="translate(69.6 25.9) rotate(89.8) scale(0.85 0.85)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(15.1 -4.5) rotate(262.6) scale(0.64 0.64)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(31.4 32.5) rotate(264.5) scale(1.21 1.21)">
+      <use href="#chive"/>
+    </g>
+    <g transform="translate(-52.3 45.9) rotate(356.4) scale(0.65 0.65)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(88.1 2.3) rotate(226) scale(1.21 1.21)">
+      <use href="#chive"/>
+    </g>
+    <g transform="translate(-10.2 16.7) rotate(161.5) scale(0.64 0.64)">
+      <use href="#chive"/>
+    </g>
+    <g transform="translate(59.4 -42.3) rotate(310.5) scale(1.1 1.1)">
+      <use href="#chive"/>
+    </g>
+    <g transform="translate(23.4 -6.3) rotate(247.5) scale(0.68 0.68)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(1.6 -6.5) rotate(186.6) scale(1.22 1.22)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(-25.5 48) rotate(122.8) scale(1.17 1.17)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(-55.5 30.7) rotate(200.9) scale(0.63 0.63)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(-1.2 68) rotate(61.5) scale(0.7 0.7)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(-65.4 -3.3) rotate(336.3) scale(1.24 1.24)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(-30.5 11.1) rotate(212.8) scale(0.78 0.78)">
+      <use href="#chive"/>
+    </g>
+    <g transform="translate(-54.5 -53.6) rotate(246.4) scale(0.85 0.85)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(57.4 1.7) rotate(147.1) scale(0.64 0.64)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(48 29.5) rotate(7.1) scale(0.68 0.68)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(18.4 2.8) rotate(163.4) scale(1.04 1.04)">
+      <use href="#chive"/>
+    </g>
+    <g transform="translate(15.5 64.1) rotate(346.7) scale(1.19 1.19)">
+      <use href="#chive"/>
+    </g>
+    <g transform="translate(-69 35) rotate(212.9) scale(0.63 0.63)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(-74.6 -41.7) rotate(238.8) scale(1.2 1.2)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(-44.2 -5.3) rotate(219.8) scale(1.2 1.2)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(63.2 -28.8) rotate(314.8) scale(0.81 0.81)">
+      <use href="#scallion"/>
+    </g>
+    <g transform="translate(-6.2 17) rotate(242.1) scale(1.15 1.15)">
+      <use href="#scallion"/>
+    </g>
+  </g>
+  <g transform="translate(127 362) rotate(292.3) scale(1 1)">
+    <use href="#scallion"/>
+  </g>
+  <g transform="translate(104 368) rotate(147.8) scale(0.9 0.9)">
+    <use href="#scallion"/>
+  </g>
+  <g transform="translate(153 390) rotate(166.8) scale(0.75 0.75)">
+    <use href="#chive"/>
+  </g>
+  <rect width="900" height="600" filter="url(#grain)" opacity=".13" style="mix-blend-mode:multiply"/>
+</svg>
