@@ -21,22 +21,24 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="app.css" />
     <link rel="stylesheet" href="editor.css" />
+    <link rel="stylesheet" href="shell.css" />
     <title>日日有味｜家常食譜</title>
+    <script type="module" src="shell.js"></script>
     <script type="module" src="app.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">跳到主要內容</a>
+    <a class="skip" href="#main" data-en="Skip to content">跳到主要內容</a>
     <header id="header">
       <div class="bar wrap">
         <a href="#/" class="identity" title="食譜首頁">
           <img src="icon.svg" width="44" height="44" alt="" />
           <span>
-            日日有味
-            <small>Everyday Table</small>
+            <span data-en="Everyday Table">日日有味</span>
+            <small data-en="日日有味">Everyday Table</small>
           </span>
         </a>
         <nav aria-label="主要選單">
-          <a class="navLink" id="home" href="#/">食譜庫</a>
+          <a class="navLink" id="home" href="#/" data-en="Recipes">食譜庫</a>
           <a class="navLink" id="book" href="#/saved">
             <svg
               viewBox="0 0 24 24"
@@ -52,20 +54,29 @@
                 stroke-linejoin="round"
               />
             </svg>
-            我的收藏
+            <span data-en="Favorites">我的收藏</span>
           </a>
         </nav>
+        <button id="language" type="button" hidden>
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"
+            stroke="currentColor" fill="none" stroke-width="1.7">
+            <circle cx="12" cy="12" r="10" />
+            <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+            <path d="M2 12h20" />
+          </svg>
+          <span data-en="繁體中文">English</span>
+        </button>
       </div>
     </header>
     <main id="main" class="wrap" tabindex="-1">
-      <p class="loading" role="status">正在打開食譜…</p>
-      <noscript>請啟用 JavaScript 以搜尋及閱讀食譜。</noscript>
+      <p class="loading" role="status" data-en="Loading recipes…">正在打開食譜…</p>
+      <noscript>請啟用 JavaScript 以搜尋及閱讀食譜。 Enable JavaScript to browse recipes.</noscript>
     </main>
     <div id="notice" role="status" aria-live="polite"></div>
     <footer class="wrap">
-      <span>日日有味</span>
-      <small>本站由 GPT-6.3 Astra 完成</small>
-      <span>Everyday Table</span>
+      <span lang="zh-Hant-TW">日日有味</span>
+      <small data-en="Built with GPT-6.3 Astra">本站由 GPT-6.3 Astra 完成</small>
+      <span lang="en">Everyday Table</span>
     </footer>
   </body>
 </html>

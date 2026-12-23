@@ -1,5 +1,6 @@
 import { deleteEntry, listEntries, saveEntry } from "./library.js";
 import { openEditor } from "./editor.js";
+import { en, tr } from "./locale.js";
 
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];
@@ -143,10 +144,15 @@ function normalize(text) {
 function personalRecipe(entry) {
   const { id, title, kind, url, notes, time, portion, ingredients, steps } =
     entry;
-  if (!/^local-[a-z0-9-]+$/.test(id)) throw Error("無效的食譜編號");
+  if (!/^local-[a-z0-9-]+$/.test(id))
+    throw Error(tr("無效的食譜編號", "Invalid recipe ID"));
   const tags = [
-    "我新增的",
-    kind === "link" ? "網址" : kind === "manual" ? "手動輸入" : "ChatGPT 整理",
+    tr("我新增的", "My recipes"),
+    kind === "link"
+      ? tr("網址", "Link")
+      : kind === "manual"
+        ? tr("手動輸入", "Manual entry")
+        : tr("ChatGPT 整理", "From ChatGPT"),
   ];
   return {
     id,
@@ -158,7 +164,7 @@ function personalRecipe(entry) {
     intro: notes,
     tools: [],
     groups: ingredients.length
-      ? [{ name: "食材", items: ingredients.map((line) => [line]) }]
+      ? [{ name: tr("食材", ""), items: ingredients.map((line) => [line]) }]
       : [],
     steps: steps.map((instruction) => ({ instruction })),
     search: [
@@ -201,9 +207,13 @@ main.addEventListener(
 
 function action(r, expanded = false) {
   const marked = saved.has(r.id);
+  const label = marked
+    ? tr("移除收藏：", "Remove from favorites: ")
+    : tr("加入收藏：", "Add to favorites: ");
+  const text = marked ? tr("已收藏", "Favorited") : tr("收藏", "Favorite");
   return `<button class="mark${expanded ? " wide" : ""}" data-save="${r.id}"
-    aria-label="${marked ? "移除收藏" : "加入收藏"}：${esc(r.title)}" aria-pressed="${marked}">
-    ${icon("bookmark", 22)}${expanded ? `<span>${marked ? "已收藏" : "收藏"}</span>` : ""}
+    aria-label="${label}${esc(r.title)}" aria-pressed="${marked}">
+    ${icon("bookmark", 22)}${expanded ? `<span>${text}</span>` : ""}
  </button>`;
 }
 
@@ -231,20 +241,21 @@ function photo(r) {
 
 function card(r) {
   const href = "#/r/" + r.id;
+  const linkOnly = r.entry?.kind === "link";
   return `<article class="card">
    <div class="visual">
      <a href="${href}" tabindex="-1" aria-hidden="true">${photo(r)}</a>
      ${action(r)}
    </div>
    <section class="story">
-     <div class="tagline">${esc(r.tags.join("　／　"))}</div>
+     <div class="tagline">${esc(r.tags.join(tr("　／　", " · ")))}</div>
      <h2><a href="${href}">${esc(r.title)}</a></h2>
      ${r.intro ? `<p${r.entry ? ' class="note-preview"' : ""}>${esc(r.intro)}</p>` : ""}
      ${meta(r)}
      <div class="actions">
-       <a class="primary" href="${href}">${icon("page")}${r.entry?.kind === "link" ? "查看詳情" : "查看食譜"}</a>
-       ${r.entry?.kind === "link" ? personalLink(r) : ""}
-       ${r.video ? `<a class="simple" href="${href}/video">${icon("play")}看影片 ${esc(r.source.duration)}</a>` : ""}
+       <a class="primary" href="${href}">${icon("page")}${linkOnly ? tr("查看詳情", "View details") : tr("查看食譜", "View recipe")}</a>
+       ${linkOnly ? personalLink(r) : ""}
+       ${r.video ? `<a class="simple" href="${href}/video">${icon("play")}${tr("看影片", "Watch video")} ${esc(r.source.duration)}</a>` : ""}
      </div>
    </section>
  </article>`;
@@ -253,18 +264,42 @@ function card(r) {
 function emptyState(searching) {
   if (mineOnly && !searching) {
     const inBook = mode === "saved";
+    const title = inBook
+      ? tr(
+          "收藏裡還沒有自己新增的食譜",
+          "None of your recipes are in Favorites yet",
+        )
+      : tr("還沒新增食譜", "You haven’t added any recipes yet");
+    const hint = inBook
+      ? tr(
+          "新增的食譜會自動加入收藏。取消收藏後，仍能在食譜庫找到它。",
+          "New recipes go straight to Favorites. If you remove one from Favorites, you can still find it under Recipes.",
+        )
+      : tr(
+          "點「新增食譜」，存下網址或寫下自己的做法。",
+          "Choose “Add recipe” to save a link or write down your own recipe.",
+        );
     return `<section class="empty">
      ${icon("page", 35)}
-     <h2>${inBook ? "收藏裡還沒有自己新增的食譜" : "還沒新增食譜"}</h2>
-     <p>${inBook ? "新增的食譜會自動加入收藏。取消收藏後，仍能在食譜庫找到它。" : "點「新增食譜」，存下網址或寫下自己的做法。"}</p>
-     ${inBook ? '<a class="primary" href="#/">回到食譜庫</a>' : ""}
+     <h2>${title}</h2>
+     <p>${hint}</p>
+     ${inBook ? `<a class="primary" href="#/">${tr("回到食譜庫", "Back to recipes")}</a>` : ""}
     </section>`;
   }
+  const hint = searching
+    ? tr(
+        "換個菜名、食材或料理方式試試。",
+        "Try another dish, ingredient, or cooking method.",
+      )
+    : tr(
+        "點食譜右上方的書籤，就能在這個瀏覽器找到它。",
+        "Tap the bookmark on a recipe to save it in this browser.",
+      );
   return `<section class="empty">
    ${icon(searching ? "search" : "bookmark", 35)}
-   <h2>${searching ? "沒找到這道菜" : "還沒有收藏"}</h2>
-   <p>${searching ? "換個菜名、食材或料理方式試試。" : "點食譜右上方的書籤，就能在這個瀏覽器找到它。"}</p>
-   ${searching ? '<button data-reset class="primary">清除搜尋</button>' : '<a class="primary" href="#/">去看食譜</a>'}
+   <h2>${searching ? tr("沒找到這道菜", "No recipes found") : tr("還沒有收藏", "No favorites yet")}</h2>
+   <p>${hint}</p>
+   ${searching ? `<button data-reset class="primary">${tr("清除搜尋", "Clear search")}</button>` : `<a class="primary" href="#/">${tr("去看食譜", "Browse recipes")}</a>`}
  </section>`;
 }
 
@@ -278,14 +313,14 @@ function results() {
       words.every((word) => r.search.some((field) => field.includes(word))),
   );
   const caption = q.trim()
-    ? "搜尋結果"
+    ? tr("搜尋結果", "Search results")
     : mineOnly
-      ? "個人食譜"
+      ? tr("個人食譜", "My recipes")
       : mode === "saved"
-        ? "我的收藏"
-        : "全部食譜";
+        ? tr("我的收藏", "Favorites")
+        : tr("全部食譜", "All recipes");
   $("#mine").setAttribute("aria-pressed", String(mineOnly));
-  $("#caption").textContent = `${caption} · ${visible.length} 道`;
+  $("#caption").textContent = `${caption} · ${visible.length}${tr(" 道", "")}`;
   $("#grid").classList.toggle("single", visible.length === 1);
   $("#grid").innerHTML = visible.length
     ? visible.map(card).join("")
@@ -304,30 +339,40 @@ function list() {
   const tags = [
     ...new Set(available.filter((r) => !r.entry).flatMap((r) => r.tags)),
   ].slice(0, 4);
-  document.title = (savedOnly ? "我的收藏" : "日日有味") + "｜家常食譜";
+  document.title = savedOnly
+    ? tr("我的收藏｜家常食譜", "Favorites | Everyday Table")
+    : tr("日日有味｜家常食譜", "Everyday Table | Home Cooking");
+  const searchLabel = tr(
+    "搜尋菜名、食材或料理方式",
+    "Search by dish, ingredient, or method",
+  );
+  const warning = tr(
+    "無法讀取個人食譜。請確認瀏覽器允許儲存網站資料，再重新載入。仍可閱讀內建食譜。",
+    "We couldn’t load your recipes. Allow site data in this browser and reload. You can still browse the built-in recipes.",
+  );
   main.innerHTML = `<section class="finder">
-   <h1>${savedOnly ? "我的收藏" : "今天想煮什麼？"}</h1>
+   <h1>${savedOnly ? tr("我的收藏", "Favorites") : tr("今天想煮什麼？", "What’s cooking today?")}</h1>
    <div class="searchset">
      <form id="look" role="search">
-       <label for="query">${icon("search", 23)}<span class="sr">搜尋菜名、食材或料理方式</span></label>
-       <input id="query" type="search" enterkeyhint="search" placeholder="搜尋菜名、食材或料理方式" value="${esc(q)}" autocomplete="off">
-       <button type="button" aria-label="清除搜尋" id="reset" data-reset>${icon("clear")}</button>
+       <label for="query">${icon("search", 23)}<span class="sr">${searchLabel}</span></label>
+       <input id="query" type="search" enterkeyhint="search" placeholder="${tr(searchLabel, "Search dishes or ingredients")}" value="${esc(q)}" autocomplete="off">
+       <button type="button" aria-label="${tr("清除搜尋", "Clear search")}" id="reset" data-reset>${icon("clear")}</button>
      </form>
      <div id="picks">
-       ${tags.length ? "<span>試試</span>" : ""}
+       ${tags.length ? `<span>${tr("試試", "Try")}</span>` : ""}
        ${tags.map((t) => `<button data-q="${esc(t)}">${esc(t)}</button>`).join("")}
      </div>
    </div>
  </section>
- ${libraryUnavailable ? '<p class="storage-warning" role="alert">無法讀取個人食譜。請確認瀏覽器允許儲存網站資料，再重新載入。仍可閱讀內建食譜。</p>' : ""}
+ ${libraryUnavailable ? `<p class="storage-warning" role="alert">${warning}</p>` : ""}
  <div class="collection">
    <div class="filters">
      <h2 id="caption" aria-live="polite"></h2>
-     <button id="mine" aria-pressed="false">我新增的</button>
+     <button id="mine" aria-pressed="false">${tr("我新增的", "My recipes")}</button>
    </div>
-   <button class="primary" data-add aria-haspopup="dialog">${icon("add")}新增食譜</button>
+   <button class="primary" data-add aria-haspopup="dialog">${icon("add")}${tr("新增食譜", "Add recipe")}</button>
  </div>
- ${savedOnly ? "<p class='storage-note'>收藏只存在這個瀏覽器</p>" : ""}
+ ${savedOnly ? `<p class="storage-note">${tr("收藏只存在這個瀏覽器", "Favorites are saved only in this browser.")}</p>` : ""}
  <section aria-labelledby="caption" id="grid"></section>`;
   $("#query").addEventListener("input", (e) => {
     q = e.target.value;
@@ -346,19 +391,24 @@ function checkUpdate(r, persist = true) {
   $("#count").textContent = checked.length + " / " + $$(".ing input").length;
   $("#zero").disabled = !checked.length;
   if (persist && !put("ingredients:" + r.id, checked))
-    toast("瀏覽器無法儲存勾選進度");
+    toast(
+      tr(
+        "瀏覽器無法儲存勾選進度",
+        "This browser couldn’t save your checklist.",
+      ),
+    );
 }
 
 function ingredients(r) {
   const picked = new Set(get("ingredients:" + r.id));
   return `<section class="section" id="ingredients" tabindex="-1">
    <div class="sectionTop">
-     <h2>備料清單</h2><span id="count" aria-live="polite"></span><button id="zero">重設</button>
+     <h2>${tr("備料清單", "Ingredients")}</h2><span id="count" aria-live="polite"></span><button id="zero">${tr("重設", "Reset")}</button>
    </div>
    ${r.groups
      .map(
        (group, i) => `<div class="ingredients">
-     <h3>${esc(group.name)}</h3>
+     ${group.name ? `<h3>${esc(group.name)}</h3>` : ""}
      ${group.items
        .map(([name, qty, note], j) => {
          const key = `${i}.${j}`;
@@ -372,7 +422,7 @@ function ingredients(r) {
    </div>`,
      )
      .join("")}
-   ${r.tools.length ? `<h3>工具</h3><p>${esc(r.tools.join("、"))}</p>` : ""}
+   ${r.tools.length ? `<h3>${tr("工具", "Equipment")}</h3><p>${esc(r.tools.join(tr("、", ", ")))}</p>` : ""}
  </section>`;
 }
 
@@ -380,9 +430,9 @@ function film(r) {
   if (!r.video) return "";
   const poster = media(r.id, r.finish) || r.cover;
   return `<section id="film" class="section" tabindex="-1">
-   <h2>料理影片 <small>${esc(r.source.duration)}</small></h2>
-   <video class="movie" controls playsinline preload="metadata" poster="${poster}" src="${r.video}" aria-label="${esc(r.title)}料理影片">這個瀏覽器不支援影片。</video>
-   <p id="movieError" role="alert" hidden>影片暫時無法播放，請稍後再試。</p>
+   <h2>${tr("料理影片", "Recipe video")} <small>${esc(r.source.duration)}</small></h2>
+   <video class="movie" controls playsinline preload="metadata" poster="${poster}" src="${r.video}" aria-label="${esc(r.title)}${tr("料理影片", " video")}">${tr("這個瀏覽器不支援影片。", "Your browser doesn’t support video.")}</video>
+   <p id="movieError" role="alert" hidden>${tr("影片暫時無法播放，請稍後再試。", "The video is unavailable. Please try again later.")}</p>
  </section>`;
 }
 
@@ -393,7 +443,7 @@ function step(r, s, index) {
   const seek = r.video && /^\d{1,4}:[0-5]\d$/.test(s.at);
   return `<li>
    <div class="stepTitle"><span class="num">${index + 1}</span><h3>${esc(s.title)}</h3></div>
-   ${image ? `<img class="stepImage" src="${image}" loading="lazy" alt="${esc(s.title)}示範">` : ""}
+   ${image ? `<img class="stepImage" src="${image}" loading="lazy" alt="${tr("", "Demonstration: ")}${esc(s.title)}${tr("示範", "")}">` : ""}
    <p>${esc(s.instruction)}</p>
    ${
      s.phases?.length
@@ -403,7 +453,7 @@ function step(r, s, index) {
        : ""
    }
    ${s.cue ? `<div class="cue">${esc(s.cue)}</div>` : ""}
-   ${seek ? `<button class="stamp" data-seek="${esc(s.at)}">${icon("play", 18)}從 ${esc(s.at)} 看這一步</button>` : ""}
+   ${seek ? `<button class="stamp" data-seek="${esc(s.at)}">${icon("play", 18)}${tr("從", "Watch this step at")} ${esc(s.at)}${tr(" 看這一步", "")}</button>` : ""}
  </li>`;
 }
 
@@ -427,14 +477,14 @@ function personalLink(r, showHost = false) {
   const url = safeURL(r.entry.url, true);
   if (!url) return "";
   return `<a class="simple" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">
-    ${icon("out", 18)}<span>開啟原文${showHost ? " · " + esc(url.host) : ""}</span>
+    ${icon("out", 18)}<span>${tr("開啟原文", "Open original")}${showHost ? " · " + esc(url.host) : ""}</span>
   </a>`;
 }
 
 function sourceLink(source) {
   const url = safeURL(source.url);
   return url
-    ? `<a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${esc(source.platform || "原作")}</a>`
+    ? `<a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${esc(source.platform || tr("原作", "Original recipe"))}</a>`
     : "";
 }
 
@@ -446,10 +496,10 @@ function credits(r) {
     esc(r.source.duration),
   ].filter(Boolean);
   return `<section class="source section" id="source" tabindex="-1">
-   <h2>食譜來源</h2>
-   <p>${parts.join("　·　")}</p>
+   <h2>${tr("食譜來源", "Recipe source")}</h2>
+   <p>${parts.join(tr("　·　", " · "))}</p>
    ${r.notes.map((note) => `<p>${esc(note)}</p>`).join("")}
-   ${image ? `<details><summary>查看食譜卡</summary><img class="formula" loading="lazy" src="${image}" alt="${esc(r.title)}食譜卡"></details>` : ""}
+   ${image ? `<details><summary>${tr("查看食譜卡", "View recipe card")}</summary><img class="formula" loading="lazy" src="${image}" alt="${esc(r.title)}${tr("食譜卡", " recipe card")}"></details>` : ""}
  </section>`;
 }
 
@@ -460,32 +510,37 @@ function jump(key) {
 }
 
 function detail(r, video) {
-  document.title = r.title + "｜日日有味";
+  document.title = r.title + tr("｜日日有味", " | Everyday Table");
   const hasIngredients = r.groups.length > 0;
   const hasSteps = r.steps.length > 0;
-  const method = [esc(r.active), hasSteps && r.steps.length + " 個步驟"].filter(
-    Boolean,
-  );
+  const count = r.steps.length;
+  const method = [
+    esc(r.active),
+    hasSteps && count + tr(" 個步驟", count === 1 ? " step" : " steps"),
+  ].filter(Boolean);
   const savedOnly = mode === "saved";
+  const back = savedOnly
+    ? tr("回到我的收藏", "Back to favorites")
+    : tr("回到食譜庫", "Back to recipes");
   main.innerHTML = `<div class="subbar">
-   <a href="${savedOnly ? "#/saved" : "#/"}">${icon("page", 18)}${savedOnly ? "回到我的收藏" : "回到食譜庫"}</a>
+   <a href="${savedOnly ? "#/saved" : "#/"}">${icon("page", 18)}${back}</a>
    ${action(r, true)}
  </div>
  <article class="detail${r.entry ? " personal" : ""}">
    <div class="dish">
      ${photo(r)}
      <div class="lead">
-       <div class="tagline">${esc(r.tags.join("　／　"))}</div>
+       <div class="tagline">${esc(r.tags.join(tr("　／　", " · ")))}</div>
        <h1>${esc(r.title)}</h1>
        ${r.intro ? `<p>${esc(r.intro)}</p>` : ""}
        ${meta(r)}
-       ${method.length ? `<p class="method">${method.join("　·　")}</p>` : ""}
+       ${method.length ? `<p class="method">${method.join(tr("　·　", " · "))}</p>` : ""}
        ${
          r.entry
            ? `${personalLink(r, true)}
          <div class="actions">
-           <button data-edit="${r.id}" class="primary" aria-haspopup="dialog">編輯食譜</button>
-           <button data-delete="${r.id}" class="simple">刪除食譜</button>
+           <button data-edit="${r.id}" class="primary" aria-haspopup="dialog">${tr("編輯食譜", "Edit recipe")}</button>
+           <button data-delete="${r.id}" class="simple">${tr("刪除食譜", "Delete recipe")}</button>
          </div>`
            : ""
        }
@@ -493,20 +548,20 @@ function detail(r, video) {
    </div>
    ${
      hasIngredients || hasSteps
-       ? `<nav class="jump" aria-label="食譜段落">
-     ${hasIngredients ? `<button data-jump="ingredients">${icon("list", 18)}備料</button>` : ""}
-     ${hasSteps ? `<button data-jump="steps">${icon("chef", 19)}做法</button>` : ""}
-     ${r.video ? `<button data-jump="film">${icon("play")}影片</button>` : ""}
-     ${r.entry ? "" : '<button data-jump="source">來源</button>'}
+       ? `<nav class="jump" aria-label="${tr("食譜段落", "Recipe sections")}">
+     ${hasIngredients ? `<button data-jump="ingredients">${icon("list", 18)}${tr("備料", "Ingredients")}</button>` : ""}
+     ${hasSteps ? `<button data-jump="steps">${icon("chef", 19)}${tr("做法", "Steps")}</button>` : ""}
+     ${r.video ? `<button data-jump="film">${icon("play")}${tr("影片", "Video")}</button>` : ""}
+     ${r.entry ? "" : `<button data-jump="source">${tr("來源", "Source")}</button>`}
    </nav>
    <div class="columns">
      ${hasIngredients ? `<aside>${ingredients(r)}${film(r)}</aside>` : ""}
      ${
        hasSteps
          ? `<section class="section" id="steps" tabindex="-1">
-       <h2>料理步驟</h2>
+       <h2>${tr("料理步驟", "Steps")}</h2>
        <ol>${r.steps.map((s, i) => step(r, s, i)).join("")}</ol>
-       ${r.tip ? `<div class="tip"><h3>下廚提醒</h3><p>${esc(r.tip)}</p></div>` : ""}
+       ${r.tip ? `<div class="tip"><h3>${tr("下廚提醒", "Cooking tip")}</h3><p>${esc(r.tip)}</p></div>` : ""}
      </section>`
          : ""
      }
@@ -571,17 +626,26 @@ function edit(entry = null) {
           JSON.stringify(entry.ingredients) !==
           JSON.stringify(record.ingredients);
         message = !changed
-          ? "已更新食譜"
+          ? tr("已更新食譜", "Recipe updated.")
           : clearChecks(record.id)
-            ? "已更新食譜並重設備料勾選"
-            : "已更新食譜，但無法清除勾選進度";
+            ? tr(
+                "已更新食譜並重設備料勾選",
+                "Recipe updated and checklist reset.",
+              )
+            : tr(
+                "已更新食譜，但無法清除勾選進度",
+                "Recipe updated. Couldn’t reset the checklist.",
+              );
       } else {
         recipes.unshift(recipe);
         q = "";
         saved.add(record.id);
         message = put("saved", [...saved])
-          ? "已新增食譜並加入收藏"
-          : "已新增食譜，收藏僅保留到重新載入";
+          ? tr("已新增食譜並加入收藏", "Recipe saved and added to Favorites.")
+          : tr(
+              "已新增食譜，收藏僅保留到重新載入",
+              "Recipe saved. It will stay in Favorites only until you reload.",
+            );
       }
       if (libraryUnavailable) await loadLibrary();
       const hash = "#/r/" + record.id;
@@ -595,7 +659,9 @@ function edit(entry = null) {
 async function removeRecipe(entry, button) {
   if (
     !window.confirm(
-      `確定刪除「${entry.title}」？食譜、照片和勾選進度都會移除，刪除後無法復原。`,
+      en
+        ? `Delete “${entry.title}”? This permanently removes the recipe, its photo, and its checklist.`
+        : `確定刪除「${entry.title}」？食譜、照片和勾選進度都會移除，刪除後無法復原。`,
     )
   )
     return;
@@ -604,7 +670,13 @@ async function removeRecipe(entry, button) {
     await deleteEntry(entry.id);
   } catch (error) {
     button.disabled = false;
-    toast(error.message || "無法刪除食譜，請再試一次");
+    toast(
+      error.message ||
+        tr(
+          "無法刪除食譜，請再試一次",
+          "Couldn’t delete the recipe. Please try again.",
+        ),
+    );
     return;
   }
   recipes = recipes.filter((r) => r.id !== entry.id);
@@ -617,8 +689,11 @@ async function removeRecipe(entry, button) {
   }
   toast(
     checksCleared && savedCleared
-      ? "已刪除食譜"
-      : "已刪除食譜，但部分收藏或勾選紀錄無法清除",
+      ? tr("已刪除食譜", "Recipe deleted.")
+      : tr(
+          "已刪除食譜，但部分收藏或勾選紀錄無法清除",
+          "Recipe deleted. Some favorites or checklist data couldn’t be cleared.",
+        ),
   );
 }
 
@@ -629,10 +704,13 @@ function toggleSaved(btn, id) {
   const ok = put("saved", [...saved]);
   toast(
     !ok
-      ? "收藏變更僅保留到重新載入"
+      ? tr(
+          "收藏變更僅保留到重新載入",
+          "Changes to Favorites will be lost when you reload.",
+        )
       : saved.has(id)
-        ? "已加入這個瀏覽器的收藏"
-        : "已移除收藏",
+        ? tr("已加入這個瀏覽器的收藏", "Added to Favorites in this browser.")
+        : tr("已移除收藏", "Removed from Favorites."),
   );
   if (!inDish && mode === "saved") {
     list();
@@ -673,7 +751,9 @@ main.addEventListener("click", (e) => {
     jump("film");
     const [min, sec] = d.seek.split(":").map(Number);
     video.currentTime = min * 60 + sec;
-    video.play().catch(() => toast("請點影片的播放鍵"));
+    video
+      .play()
+      .catch(() => toast(tr("請點影片的播放鍵", "Tap Play on the video.")));
   }
   if (d.save) toggleSaved(btn, d.save);
 });
@@ -696,22 +776,45 @@ async function loadLibrary() {
   }
 }
 
+async function loadMenu(english) {
+  const response = await fetch(english ? "menu.en.json" : "menu.json", {
+    cache: "no-store",
+  });
+  if (!response.ok) throw Error("Menu unavailable");
+  return prepareMenu(await response.json());
+}
+
+// The other menu adds search terms only. A slow or missing translation must
+// never hold up the current page, change its content, or touch private recipes.
+async function addSearchTerms() {
+  let other;
+  try {
+    other = await loadMenu(!en);
+  } catch {
+    return;
+  }
+  const byId = new Map(other.map((r) => [r.id, r.search]));
+  for (const r of recipes) {
+    if (!r.entry && byId.has(r.id)) r.search.push(...byId.get(r.id));
+  }
+  if (!inDish && q.trim()) results();
+}
+
 async function start() {
   try {
-    const response = await fetch("menu.json", { cache: "no-store" });
-    if (!response.ok) throw Error("Menu unavailable");
-    recipes = prepareMenu(await response.json());
+    recipes = await loadMenu(en);
     await loadLibrary();
     render();
+    void addSearchTerms();
     window.addEventListener("hashchange", () => {
       render();
       main.focus({ preventScroll: true });
     });
   } catch {
     main.innerHTML = `<section class="empty">
-     <h1>暫時打不開食譜</h1>
-     <p>請確認網路連線後再試一次。</p>
-     <button id="retry" class="primary">重新載入</button>
+     <h1>${tr("暫時打不開食譜", "Couldn’t load recipes")}</h1>
+     <p>${tr("請確認網路連線後再試一次。", "Check your connection and try again.")}</p>
+     <button id="retry" class="primary">${tr("重新載入", "Reload")}</button>
   </section>`;
     $("#retry").onclick = () => location.reload();
   }

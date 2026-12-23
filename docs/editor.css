@@ -79,6 +79,17 @@ html:has(.recipe-editor[open]) {
   font-weight: 650;
   color: var(--muted);
 }
+.recipe-editor:lang(en) .ed-modes button {
+  line-height: 1.25;
+  padding: 5px 4px;
+  text-wrap: balance;
+}
+.recipe-editor:lang(en)
+  :is(.ed-modes button, .ed-photo > div, .ed-row > *, .ed-foot button) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
 .ed-modes [aria-pressed="true"] {
   background: var(--brick);
   color: white;
@@ -244,6 +255,18 @@ html:has(.recipe-editor[open]) {
   .ed-foot small {
     flex-basis: 100%;
     font-size: 0.8125rem;
+  }
+}
+@media (max-width: 380px) {
+  .recipe-editor:lang(en) .ed-modes {
+    grid-template-columns: 1fr 1.1fr 1fr;
+    font-size: 0.875rem;
+  }
+  .recipe-editor:lang(en) .ed-row {
+    gap: 6px 10px;
+  }
+  .recipe-editor:lang(en) .ed-title-note {
+    display: block;
   }
 }
 @media (max-height: 480px) {

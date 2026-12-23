@@ -1,12 +1,16 @@
 # 日日有味｜Everyday Table
 
-[打開食譜庫](https://jasper-tsai.github.io/everyday-table/)，用菜名、食材或鍋具找一道家常菜。每道食譜都列出分量、備料方式和步驟，並提示你該觀察的色澤或口感。
+**[English README](README.en.md) · [Open in English](https://jasper-tsai.github.io/everyday-table/?lang=en)**
+
+[打開食譜庫](https://jasper-tsai.github.io/everyday-table/?lang=zh)，用菜名、食材或鍋具找一道家常菜。每道食譜都列出分量、備料方式和步驟，並提示你該觀察的色澤或口感。
 
 本站由 GPT-6.3 Astra 完成
 
-| [![番茄炒蛋](docs/media/tomato-eggs/cover.svg)](https://jasper-tsai.github.io/everyday-table/#/r/tomato-eggs) | [![蔥油拌麵](docs/media/scallion-noodles/cover.svg)](https://jasper-tsai.github.io/everyday-table/#/r/scallion-noodles) | [![香煎豆腐](docs/media/pan-tofu/cover.svg)](https://jasper-tsai.github.io/everyday-table/#/r/pan-tofu) | [![南瓜濃湯](docs/media/pumpkin-soup/cover.svg)](https://jasper-tsai.github.io/everyday-table/#/r/pumpkin-soup) |
+| [![番茄炒蛋](docs/media/tomato-eggs/cover.svg)](https://jasper-tsai.github.io/everyday-table/?lang=zh#/r/tomato-eggs) | [![蔥油拌麵](docs/media/scallion-noodles/cover.svg)](https://jasper-tsai.github.io/everyday-table/?lang=zh#/r/scallion-noodles) | [![香煎豆腐](docs/media/pan-tofu/cover.svg)](https://jasper-tsai.github.io/everyday-table/?lang=zh#/r/pan-tofu) | [![南瓜濃湯](docs/media/pumpkin-soup/cover.svg)](https://jasper-tsai.github.io/everyday-table/?lang=zh#/r/pumpkin-soup) |
 | :---: | :---: | :---: | :---: |
-| [番茄炒蛋](https://jasper-tsai.github.io/everyday-table/#/r/tomato-eggs) | [蔥油拌麵](https://jasper-tsai.github.io/everyday-table/#/r/scallion-noodles) | [香煎豆腐](https://jasper-tsai.github.io/everyday-table/#/r/pan-tofu) | [南瓜濃湯](https://jasper-tsai.github.io/everyday-table/#/r/pumpkin-soup) |
+| [番茄炒蛋](https://jasper-tsai.github.io/everyday-table/?lang=zh#/r/tomato-eggs) | [蔥油拌麵](https://jasper-tsai.github.io/everyday-table/?lang=zh#/r/scallion-noodles) | [香煎豆腐](https://jasper-tsai.github.io/everyday-table/?lang=zh#/r/pan-tofu) | [南瓜濃湯](https://jasper-tsai.github.io/everyday-table/?lang=zh#/r/pumpkin-soup) |
+
+網址中的 `?lang=zh` 或 `?lang=en` 優先決定顯示語言。若網址未指定語言，網站會沿用你在目前瀏覽器手動選擇的語言，首次使用預設為繁體中文。兩種語言共用個人食譜、照片、收藏與食材勾選進度。切換到英文會提供英文版 ChatGPT 提示詞，個人食譜則保留原文。
 
 ## 新增自己的食譜
 
@@ -64,8 +68,8 @@ npm test
 
 ## 維護公開食譜
 
-1. 編輯 `docs/menu.json`。新增時可在陣列中複製一筆食譜，換上唯一的 `id`，例如 `ginger-rice`。只用小寫英文字母、數字和分隔單字的連字號。修改既有食譜時保留原本的 `id`，以免影響收藏。
-2. 填寫菜名 `title`、簡介 `intro`、總時間 `time`、實作時間 `active`、份量 `portion` 和訣竅 `tip`。別名 `aliases`、標籤 `tags`、廚具 `tools` 與補充說明 `notes` 都用字串陣列，沒有內容時填 `[]`。本站原創食譜的 `source.name` 填「日日有味」。
+1. 同步編輯繁中版 `docs/menu.json` 與英文版 `docs/menu.en.json`。兩版的 `id`、食譜順序、媒體路徑、分組結構與各組內的食材順序必須一致，切換語言時才能對應到同一道菜與勾選進度。新增時可在陣列中複製一筆食譜，換上唯一的 `id`，例如 `ginger-rice`。只用小寫英文字母、數字和分隔單字的連字號。修改既有食譜時保留原本的 `id`，以免影響收藏。
+2. 填寫菜名 `title`、簡介 `intro`、總時間 `time`、實作時間 `active`、份量 `portion` 和訣竅 `tip`。別名 `aliases`、標籤 `tags`、廚具 `tools` 與補充說明 `notes` 都用字串陣列，沒有內容時填 `[]`。本站原創食譜的 `source.name` 請沿用各語言版本的站名。
 3. 在 `groups` 依用途分組，每組包含組名 `name` 和食材清單 `items`。每列依序填食材、分量與短註，例如 `["白米", "1 杯", ""]`。在 `steps` 依序寫下小標題 `title`、做法 `instruction` 和判斷火候或完成度的提示 `cue`。
 4. 以 SVG 封面為例，將圖片放在 `docs/media/<id>/cover.svg`，將 `cover` 填為 `media/<id>/cover.svg`，並用 `imageAlt` 描述成品。也可使用 WebP、JPEG、PNG、GIF 或 AVIF 圖片。選填的影片 `video`、影片封面 `finish`、食譜卡 `card` 和步驟圖片 `steps[].image` 只填同一資料夾內的檔名，例如 `demo.mp4`。檔名使用英數字、底線、連字號和句點。
 

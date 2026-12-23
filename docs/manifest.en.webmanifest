@@ -1,0 +1,19 @@
+{
+  "name": "Everyday Table | Home Cooking",
+  "short_name": "Everyday Table",
+  "lang": "en",
+  "display": "standalone",
+  "start_url": "./?lang=en",
+  "background_color": "#fbf9f4",
+  "theme_color": "#fbf9f4",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "scope": "./",
+  "id": "./"
+}

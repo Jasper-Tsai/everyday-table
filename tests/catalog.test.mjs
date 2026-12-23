@@ -44,8 +44,8 @@ test('首頁署名、相對資產與網站圖示', () => {
   for (const icon of list(manifest.icons, 'icons')) asset(icon.src)
 })
 
-test('食譜識別碼、內容與媒體', async t => {
-  const menu = list(JSON.parse(read('menu.json')), 'menu')
+async function checkCatalog(t, file) {
+  const menu = list(JSON.parse(read(file)), file)
   const ids = new Set()
   for (const dish of menu) {
     await t.test(String(dish.id), () => {
@@ -99,4 +99,8 @@ test('食譜識別碼、內容與媒體', async t => {
       if ('video' in dish) media(id, dish.video, movie)
     })
   }
-})
+}
+
+for (const file of ['menu.json', 'menu.en.json']) {
+  test(file + ' contents and media', t => checkCatalog(t, file))
+}

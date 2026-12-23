@@ -1,0 +1,106 @@
+[
+  {
+    "id": "tomato-eggs",
+    "title": "Tomato and Egg Stir-Fry",
+    "aliases": ["Scrambled Eggs with Tomatoes and Green Onions", "Stir-Fried Tomatoes and Eggs"],
+    "tags": ["Home cooking", "Quick meals", "Serve with rice"],
+    "tools": ["Skillet", "Spatula", "Bowl"],
+    "intro": "Scramble the eggs into soft folds, then let them soak up the sweet, tangy tomato juices. Save a little sauce to spoon over rice.",
+    "time": "15 min",
+    "portion": "Serves 2",
+    "active": "12 min active",
+    "groups": [
+      {"name": "Main ingredients", "items": [["Beefsteak tomatoes", "2", "About 300 g total, ripe and red"], ["Eggs", "3", ""], ["Scallions", "1", ""]]},
+      {"name": "Seasonings and oil", "items": [["Cooking oil", "1 tbsp", "Divided"], ["Salt", "1/4 tsp", ""], ["Sugar", "1/2 tsp", ""], ["Water", "2 tbsp", ""]]}
+    ],
+    "steps": [
+      {"title": "Chop the tomatoes and beat the eggs", "instruction": "Core the tomatoes and cut into 2 cm chunks. Thinly slice the scallion, keeping the whites and greens separate. Crack the eggs into a bowl and beat with half the salt.", "cue": "Lift the beaten eggs with chopsticks. You should see no large clumps of clear egg white."},
+      {"title": "Scramble the eggs into soft folds", "instruction": "Heat a skillet over medium heat and add 2 tsp oil. Pour in the eggs and gently push them from the edges toward the center for about 40 seconds. Transfer to a clean plate.", "cue": "Take the eggs off the heat while they still look glossy and fold easily."},
+      {"title": "Simmer the tomatoes", "instruction": "Add the remaining 1 tsp oil to the same skillet. Cook the scallion whites until fragrant. Add the tomatoes, remaining salt and sugar. Stir-fry for 2 minutes, then add the water and simmer over medium-low heat for about 3 minutes.", "cue": "Gently press a few tomato chunks with the spatula to release the pulp into the sauce."},
+      {"title": "Coat the eggs in sauce", "instruction": "Return the eggs to the skillet and gently toss for about 1 minute. Once the eggs are fully set, sprinkle with the scallion greens and serve.", "cue": "The eggs should hold their folds, with a thin pool of red sauce on the plate."}
+    ],
+    "tip": "Pour any tomato juice left on the cutting board into the skillet for extra sweetness and tang.",
+    "source": {"name": "Everyday Table"},
+    "notes": [],
+    "cover": "media/tomato-eggs/cover.svg",
+    "imageAlt": "Illustration of red tomato chunks nestled among golden folds of scrambled egg"
+  },
+  {
+    "id": "scallion-noodles",
+    "title": "Scallion Oil Noodles",
+    "aliases": ["Green Onion Noodles", "Spring Onion Oil Noodles"],
+    "tags": ["Quick meals", "Noodles", "Home cooking"],
+    "tools": ["Pot", "Small skillet", "Strainer", "Large bowl"],
+    "intro": "Slowly fry the scallion whites to bring out their sweetness. A sprinkle of fresh greens gives these thin noodles a second layer of scallion flavor.",
+    "time": "15 min",
+    "portion": "Serves 1",
+    "active": "10 min active",
+    "groups": [
+      {"name": "Noodles and scallion oil", "items": [["Thin dried noodles", "90 g", "Choose noodles that cook in about 4 minutes"], ["Scallions", "2", ""], ["Cooking oil", "1 tbsp", ""]]},
+      {"name": "Sauce", "items": [["Soy sauce", "2 tsp", ""], ["Sugar", "1/4 tsp", ""], ["Noodle cooking water", "1 tbsp", "Reserve before draining"]]}
+    ],
+    "steps": [
+      {"title": "Prep the scallions", "instruction": "Bring a large pot of water to a boil over high heat. Meanwhile, wash and dry the scallions. Lightly crush the whites and cut into 3 cm lengths. Thinly slice a few greens for garnish and cut the rest to match the whites.", "cue": "The whites should split slightly so the oil can reach the insides."},
+      {"title": "Make the scallion oil", "instruction": "Put the oil and scallion whites in a small skillet. Cook over low heat for about 3 minutes. Add the long green pieces and cook for another 2 to 3 minutes. Pour the scallions and oil into a large bowl.", "cue": "Take the skillet off the heat when the edges of the whites turn light brown. They’ll keep darkening in the hot oil."},
+      {"title": "Cook the noodles and reserve some water", "instruction": "Add the noodles to the boiling water and separate them with chopsticks. Cook according to the package directions, about 4 minutes. Before draining, add 1 tbsp cooking water to the scallion oil. Stir in the soy sauce and sugar.", "cue": "Taste a strand. It should be springy, with no hard center."},
+      {"title": "Toss while hot", "instruction": "Lift the noodles out with a strainer, drain briefly and add to the bowl while hot. Toss for about 30 seconds, lifting the noodles from the bottom. Sprinkle with the reserved greens.", "cue": "The noodles should be evenly coated, with just a little sauce left in the bowl."}
+    ],
+    "tip": "Transfer the noodles straight to the bowl. A little starch on the surface helps the oil and sauce cling.",
+    "source": {"name": "Everyday Table"},
+    "notes": [],
+    "cover": "media/scallion-noodles/cover.svg",
+    "imageAlt": "Illustration of scallion oil noodles tossed with browned scallions and fresh scallion rings"
+  },
+  {
+    "id": "pan-tofu",
+    "title": "Pan-Fried Tofu",
+    "aliases": ["Pan-Seared Tofu", "Soy-Glazed Tofu"],
+    "tags": ["Home cooking", "Serve with rice", "Soy foods"],
+    "tools": ["Skillet", "Spatula", "Small bowl", "Paper towels"],
+    "intro": "Pan-fry firm tofu until it has a thin golden crust and a tender center. Finish with a drizzle of ginger-scented sauce around the edge of the skillet.",
+    "time": "20 min",
+    "portion": "Serves 2",
+    "active": "12 min active",
+    "groups": [
+      {"name": "Main ingredients", "items": [["Firm tofu", "1 package", "About 350 g"], ["Young ginger", "3 slices", "Cut into fine matchsticks"], ["Cooking oil", "1 tbsp", ""]]},
+      {"name": "Sauce", "items": [["Soy sauce", "1 tbsp", ""], ["Water", "3 tbsp", ""], ["Sugar", "1/2 tsp", ""]]}
+    ],
+    "steps": [
+      {"title": "Pat the tofu dry", "instruction": "Cut the tofu into slices about 1.5 cm thick. Lay them flat on paper towels, cover with another sheet and press gently. Let stand for 5 minutes. Meanwhile, mix the soy sauce, water and sugar.", "cue": "There should be no beads of water on the surface or drips when you lift a slice."},
+      {"title": "Brown the first side", "instruction": "Heat a skillet over medium heat. Add the oil and swirl to coat. Arrange the tofu in a single layer with a little space between slices. Cook for about 4 minutes.", "cue": "Look for golden edges along the bottom. The tofu should slide when nudged with a spatula."},
+      {"title": "Flip and add the ginger", "instruction": "Slide the spatula flat along the bottom of the skillet to flip each slice. Cook for about 3 more minutes. Add the ginger to the gaps between slices and fry until fragrant, about 30 seconds.", "cue": "Both sides should have a thin golden crust, and the ginger should curl slightly at the edges."},
+      {"title": "Add the sauce and let it reduce", "instruction": "Stir the sauce and slowly pour it around the edge of the skillet. Simmer over medium-low heat for 1 to 2 minutes, turning the tofu once. Plate the tofu and spoon the remaining sauce over it.", "cue": "Turn off the heat when about 1 tbsp sauce remains and it still flows as you tilt the skillet."}
+    ],
+    "tip": "If the tofu sticks when you try to flip it, give it another 20 seconds. The crust will release more easily and stay intact.",
+    "source": {"name": "Everyday Table"},
+    "notes": [],
+    "cover": "media/pan-tofu/cover.svg",
+    "imageAlt": "Illustration of golden pan-fried tofu drizzled with sauce and topped with slivers of ginger"
+  },
+  {
+    "id": "pumpkin-soup",
+    "title": "Creamy Pumpkin Soup",
+    "aliases": ["Cream of Pumpkin Soup", "Pumpkin Soup with Milk"],
+    "tags": ["Home cooking", "Soups", "Vegetarian"],
+    "tools": ["Pot with lid", "Wooden spoon", "Potato masher"],
+    "intro": "Cook the onion until sweet, then simmer the pumpkin until soft and mash it right in the pot. A splash of milk makes the soup creamy while leaving a little texture.",
+    "time": "30 min",
+    "portion": "Serves 2",
+    "active": "15 min active",
+    "groups": [
+      {"name": "Vegetables and soup base", "items": [["Pumpkin", "300 g", "Weigh after peeling and seeding"], ["Onion", "1/4", "About 50 g"], ["Unsalted butter", "10 g", ""], ["Water", "300 ml", ""]]},
+      {"name": "To finish", "items": [["Milk", "100 ml", ""], ["Salt", "1/4 tsp", ""], ["Ground black pepper", "A pinch", ""]]}
+    ],
+    "steps": [
+      {"title": "Dice the pumpkin and soften the onion", "instruction": "Cut the pumpkin into 1.5 cm cubes and finely chop the onion. Melt the butter in a pot over medium-low heat. Add the onion and cook, stirring, for about 3 minutes.", "cue": "The onion should turn translucent and smell sweet, with no browning at the edges."},
+      {"title": "Cover and simmer until tender", "instruction": "Add the pumpkin and stir for 1 minute. Pour in the water and bring to a boil over medium heat. Cover, reduce the heat to low and simmer for 12 to 15 minutes.", "cue": "Press a cube against the side of the pot with a wooden spoon. It should fall apart with barely any pressure."},
+      {"title": "Mash off the heat", "instruction": "Turn off the heat and make sure the pot is stable. Slowly mash the pumpkin against the bottom of the pot with a potato masher. Stir well with a wooden spoon.", "cue": "Scoop up a spoonful. You should see tiny bits of pumpkin but no large chunks."},
+      {"title": "Stir in the milk and warm through", "instruction": "Pour in the milk, add the salt and stir well. Warm over low heat for about 2 minutes, stirring as you go. Ladle into bowls and sprinkle with black pepper.", "cue": "Turn off the heat when small bubbles appear around the edges and the soup lightly coats the wooden spoon."}
+    ],
+    "tip": "For more texture, set aside a few tender pumpkin cubes before mashing and add them back once the soup is in bowls.",
+    "source": {"name": "Everyday Table"},
+    "notes": [],
+    "cover": "media/pumpkin-soup/cover.svg",
+    "imageAlt": "Illustration of a bowl of golden-orange pumpkin soup sprinkled with black pepper"
+  }
+]
